@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Espace Patient — RDV Médical</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <div class="brand">
+            <div class="brand-badge"></div>
+            <div>
+                <h1>Espace Patient</h1>
+                <p>Consulter et gérer vos rendez-vous</p>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Accueil</a>
+            <a href="confidentialite.html">Confidentialité</a>
+        </nav>
+    </header>
+
+    <section class="panel grid">
+        <div class="col-6">
+            <div class="card">
+                <h2>Créneaux disponibles</h2>
+                <label>Date</label>
+                <input type="date" id="dateFilter">
+                <div id="slotsContainer" class="alert info">Sélectionnez une date</div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card">
+                <h2>Mes rendez-vous</h2>
+                <div id="myRdvContainer" class="muted">Aucun rendez-vous</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <span>Accès patient — sans authentification</span>
+    </footer>
+</div>
+
+<script type="module" src="js/patient.js"></script>
+</body>
+</html>

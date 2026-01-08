@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>RDV Médical — Accueil</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <div class="brand">
+            <div class="brand-badge"></div>
+            <div>
+                <h1>RDV Médical (Démo)</h1>
+                <p>Application simple de prise de rendez-vous</p>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="confidentialite.html">Confidentialité / RGPD</a>
+        </nav>
+    </header>
+
+    <section class="panel grid">
+        <div class="col-12">
+            <div class="alert info">
+                ⚠️ Application <strong>pédagogique</strong> (front-only, GitHub Pages).
+                Les données sont stockées <strong>localement</strong> dans votre navigateur.
+            </div>
+        </div>
+
+        <div class="col-4">
+            <div class="card">
+                <h2>👤 Patient</h2>
+                <p>Consulter les créneaux disponibles et prendre / annuler un rendez-vous.</p>
+                <hr class="sep">
+                <a class="btn btn-primary" href="patient.html">Accéder à l’espace patient</a>
+            </div>
+        </div>
+
+        <div class="col-4">
+            <div class="card">
+                <h2>🧾 Secrétaire</h2>
+                <p>Gérer les patients (ajout, suppression, recherche).</p>
+                <hr class="sep">
+                <button class="btn btn-primary" id="btnLoginSecretaire">Connexion secrétaire</button>
+            </div>
+        </div>
+
+        <div class="col-4">
+            <div class="card">
+                <h2>🩺 Médecin</h2>
+                <p>Gérer les disponibilités, rendez-vous et planning.</p>
+                <hr class="sep">
+                <button class="btn btn-primary" id="btnLoginMedecin">Connexion médecin</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <span>© Démo pédagogique — ISO/IEC/IEEE 29148</span>
+        <span class="muted">Front-end only · localStorage</span>
+    </footer>
+</div>
+
+<script type="module">
+    import { initStorageIfNeeded } from "./js/storage.js";
+    import { openLogin } from "./js/auth.js";
+
+    initStorageIfNeeded();
+
+    document.getElementById("btnLoginSecretaire")
+        .addEventListener("click", () => openLogin("secretaire"));
+
+    document.getElementById("btnLoginMedecin")
+        .addEventListener("click", () => openLogin("medecin"));
+</script>
+</body>
+</html>

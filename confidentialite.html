@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Confidentialité / RGPD</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <div class="brand">
+            <div class="brand-badge"></div>
+            <div>
+                <h1>Confidentialité & RGPD</h1>
+                <p>Simulation pédagogique</p>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Accueil</a>
+            <a href="patient.html">Espace Patient</a>
+        </nav>
+    </header>
+
+    <div class="panel grid">
+        <div class="col-12">
+            <div class="card">
+                <h2>📌 À propos</h2>
+                <p>
+                    Cette application est une <strong>démo pédagogique</strong> (sans serveur).
+                    Les données sont stockées uniquement dans <strong>localStorage</strong> sur votre navigateur.
+                </p>
+                <ul>
+                    <li>Données collectées : nom, prénom, téléphone, email</li>
+                    <li>Finalité : gestion de rendez-vous</li>
+                    <li>Aucune transmission externe</li>
+                </ul>
+                <div class="alert warning">
+                    ⚠️ Ce n’est pas une “vraie” sécurité : l’authentification médecin/secrétaire est <strong>simulée</strong> en local.
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card">
+                <h2>🧑‍⚖️ Supprimer mes données (Patient)</h2>
+                <p class="muted">Démo : sélectionnez votre profil patient et supprimez/anonymisez vos données.</p>
+
+                <div class="form-row">
+                    <div class="field-12">
+                        <label>Je suis</label>
+                        <select id="patientSelect"></select>
+                    </div>
+                    <div class="field-12 row-actions">
+                        <button class="btn btn-danger" id="btnDeleteMe">Supprimer / anonymiser mes données</button>
+                    </div>
+                </div>
+                <div id="meMsg"></div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card">
+                <h2>🧨 Réinitialiser la démo (admin local)</h2>
+                <p class="muted">Efface toutes les données locales : patients, créneaux, rendez-vous.</p>
+                <button class="btn btn-danger" id="btnReset">Réinitialiser toutes les données locales</button>
+                <div id="resetMsg"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initStorageIfNeeded, getPatients, resetDemoData, deleteOrAnonymizePatientData } from "./js/storage.js";
+
+    initStorageIfNeeded();
+
+    const patientSelect = document.getElementById("patientSelect");
+    const meMsg = document.getElementById("meMsg");
+    const resetMsg = document.getElementById("resetMsg");
+
+    function loadPatients(){
+        const patients = getPatients();
+        patientSelect.innerHTML = patients.map(p => `<option value="${p.id}">${p.prenom} ${p.nom} — ${p.email || p.tel}</option>`).join("");
+    }
+    loadPatients();
+
+    document.getElementById("btnDeleteMe").onclick = () => {
+        meMsg.innerHTML = "";
+        const id = patientSelect.value;
+        if (!id) return;
+
+        if (!confirm("Confirmer la suppression/anonymisation de vos données ?")) return;
+
+        const res = deleteOrAnonymizePatientData(id);
+        if (!res.ok) {
+            meMsg.innerHTML = `<div class="alert error">Erreur : ${res.reason}</div>`;
+            return;
+        }
+
+        meMsg.innerHTML = `<div class="alert success">Données anonymisées + RDV actifs annulés ✅</div>`;
+        loadPatients();
+    };
+
+    document.getElementById("btnReset").onclick = () => {
+        resetMsg.innerHTML = "";
+        if (confirm("Supprimer toutes les données locales ?")) {
+            resetDemoData();
+            resetMsg.innerHTML = '<div class="alert success">Données supprimées ✅</div>';
+            loadPatients();
+        }
+    };
+</script>
+</body>
+</html>
